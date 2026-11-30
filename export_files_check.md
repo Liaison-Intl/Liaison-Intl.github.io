@@ -74,16 +74,44 @@ title: Export/Report Files check status
 }
 </code></pre>
 <h3>Instructions to open the CSV file</h3>
-<img src="./img/utf-8-ref.png" alt="Reference screenshot for UTF-8 CSV import in Excel" width="200" height="100"/>
+<p><img src="./img/utf-8-ref.png" alt="Reference screenshot for UTF-8 CSV import in Excel" /></p>
 <ul>
-  <li>Open a blank Excel workbook.</li>
-  <li>Go to the Data tab.</li>
-  <li>In the “Get & Transform Data” group, click From Text/CSV.</li>
-  <li>Navigate to your UTF-8 CSV file, select it, and click Import.</li>
-  <li>In the preview dialog, find the File Origin dropdown and select 65001: Unicode (UTF-8).</li>
-  <li>Verify that the delimiter and data preview look correct.</li>
-  <li>Click Close & Load to import the data into your worksheet.</li>
+<li>Open a blank Excel workbook.</li>
+<li>Go to the Data tab.</li>
+<li>In the Get &amp; Transform Data group, click From Text/CSV.</li>
+<li>Navigate to your UTF-8 CSV file, select it, and click Import.</li>
+<li>In the preview dialog, find the File Origin dropdown and select 65001: Unicode (UTF-8).</li>
+<li>Verify that the delimiter and data preview look correct.</li>
+<li>Click Close &amp; Load to import the data into your worksheet.</li>
 </ul>
+<h3>Multi Row In Progress Report</h3>
+<p>The Multi Row In Progress Report is available in both CSV and XLS. When you retrieve the file using the instructions above, you will receive the file in CSV. To get the file in XLS, adjust your call.</p>
+<pre lang="json"><code>GET /api/v1/exports/:export_id/export_files/:export_file_id?file_format=xls
+</code></pre>
+<h4>Curl Example</h4>
+<pre lang="json"><code>$ curl -n https://api.webadmit.org/api/v1/exports/:export_id/export_files/:export_file_id?file_format=xls \
+-H &quot;x-api-key: 0123456789abcdef0123456789abcdef&quot;
+</code></pre>
+<h4>Response Example</h4>
+<pre lang="json"><code>HTTP/1.1 200 OK
+</code></pre>
+<pre lang="json"><code>}
+  {
+  &quot;export_files&quot;: {
+    &quot;id&quot;: 74780,
+    &quot;href&quot;: &quot;/api/v1/exports/86466/export_files/74780&quot;,
+    &quot;export_id&quot;: 86446,
+    &quot;status&quot;: &quot;Available&quot;,
+    &quot;download_url&quot;: &quot;https://webadmit-production.s3.amazonaws.com/l3sc30gaap9dsis3cfg71k3jb8mx?response-content-disposition=attachment%3B%20filename%3D%22In-Progress-Applicants.xls?%22&amp;Expires=1425359248&amp;response-content-type=application%2Fxls&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAW6YGEJKFYEJIXVGH%2F20261105%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261105T153756Z&amp;X-Amz-Expires=30&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=ca7ed1b76f2913e49f106e7ca60fe20417f14ef3de36a4ff7c5d5c16c22f89fc&quot;
+  }
+}
+</code></pre>
+<p>If you attempt to retrieve other reports that are not available in XLS using the additional command ‘?file_format=xls,' the system will return an error message letting you know that format is not available.</p>
+<h4>Invalid Format Response Example</h4>
+<pre lang="json"><code>{
+  &quot;message&quot;: &quot;'file_format' parameter is only supported for Multi Row In Progress Reports. Please review the documentation and try again.&quot;
+}
+</code></pre>
 <h3>Not Found</h3>
 <h4>Specific error messages</h4>
 <p>When the user_identity is not found</p>
